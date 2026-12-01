@@ -114,6 +114,8 @@
   .final .btn-ghost:hover{border-color:var(--navy)}
 
   footer{background:var(--navy);color:#94a89d;padding:36px 0;font-size:14px}
+  footer a{text-decoration:underline;text-underline-offset:2px}
+  footer a:hover{color:#fff}
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
   @media (max-width:880px){
@@ -155,7 +157,7 @@
       <p class="hero-note">Free 2-week pilot for 3 founding contractors. No card needed.</p>
     </div>
     <div class="demo-card">
-      <div class="video" aria-label="How it works video (coming soon)"><div class="play"></div></div>
+      <div class="video" aria-label="How it works video (coming soon)"><div class="play" aria-hidden="true"></div></div>
       <h3>Hear it for yourself</h3>
       <p>Call our demo line like a homeowner with no heat. It picks up, checks your area, and books a time.</p>
       <a class="demo-number" href="tel:+15165309172">(516) 530-9172</a>
@@ -168,9 +170,9 @@
     <h2>The jobs you're losing aren't on your schedule.</h2>
     <p class="lead">They're in your missed calls, your voicemail, and the web form nobody got back to.</p>
     <div class="problem-grid" style="text-align:left">
-      <div class="p-card"><div class="icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/><line x1="16" y1="2" x2="22" y2="8"/><line x1="22" y1="2" x2="16" y2="8"/></svg></div><h3>Missed calls go to the next shop</h3><p>A homeowner with no heat doesn't leave a voicemail and wait. They call the next name on Google.</p></div>
-      <div class="p-card"><div class="icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><h3>Slow follow-up loses the lead</h3><p>Web leads that hear back hours later have usually already booked someone else.</p></div>
-      <div class="p-card"><div class="icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><polyline points="9 14 12 11 15 14"/></svg></div><h3>Old customers go quiet</h3><p>Past estimates and one-time customers sit in your records instead of turning into booked work.</p></div>
+      <div class="p-card"><div class="icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/><line x1="16" y1="2" x2="22" y2="8"/><line x1="22" y1="2" x2="16" y2="8"/></svg></div><h3>Missed calls go to the next shop</h3><p>A homeowner with no heat doesn't leave a voicemail and wait. They call the next name on Google.</p></div>
+      <div class="p-card"><div class="icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><h3>Slow follow-up loses the lead</h3><p>Web leads that hear back hours later have usually already booked someone else.</p></div>
+      <div class="p-card"><div class="icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><polyline points="9 14 12 11 15 14"/></svg></div><h3>Old customers go quiet</h3><p>Past estimates and one-time customers sit in your records instead of turning into booked work.</p></div>
     </div>
   </div>
 </section>
@@ -247,7 +249,7 @@
       <details><summary>Will it sound like a robot?</summary><p>Call the demo line and judge for yourself: (516) 530-9172. It speaks naturally, asks one question at a time, and keeps calls short.</p></details>
       <details><summary>What happens with emergencies?</summary><p>Gas smells and carbon monoxide get safety instructions right away. Urgent jobs like no heat with a vulnerable person at home, or an active leak, are flagged and sent straight to your on-call tech.</p></details>
       <details><summary>Will it quote prices?</summary><p>No. It never quotes a number unless you tell it to. It books the visit and your tech handles pricing on site.</p></details>
-      <details><summary>Do I need a new phone number?</summary><p>No. You keep your number. We set up call forwarding for after-hours and missed calls, so customers don't notice a thing.</p></details>
+      <details><summary>Do I need a new phone number?</summary><p>No. You keep your number. We set up call forwarding for after-hours and missed calls, so your customers call the same number they always have.</p></details>
       <details><summary>How much work is it on my end?</summary><p>About 20 minutes to tell us your services, service area, and hours. We handle everything else.</p></details>
     </div>
   </div>
@@ -267,7 +269,7 @@
 <footer>
   <div class="wrap">
     <div><b style="color:#fff">Leven Growth</b> · Booked-jobs systems for home service contractors</div>
-    <div>© 2026 Leven Growth</div>
+    <div><a href="mailto:yasiry@getlevengrowth.com">yasiry@getlevengrowth.com</a> · New York, NY · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · © 2026 Leven Growth</div>
   </div>
 </footer>
 
