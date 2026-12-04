@@ -198,13 +198,13 @@
           <div class="idle-top"><span class="closed">Office closed <b>&middot;</b> Opens 8 AM</span><span class="clock">9:04 PM</span></div>
           <div class="idle-mid"><button class="idle-play" id="demo-start" type="button" aria-label="Play sample call"><span class="ring"></span><span class="ring r2"></span><span class="play"></span></button>
           <div class="idle-text"><strong>Incoming call: no heat</strong><span>Hear who picks up.</span></div></div>
-          <div class="idle-foot"><span>Sample call &middot; 1:04</span><span>Booked at 0:56</span></div>
+          <div class="idle-foot"><span>Sample call &middot; 1:02</span><span>Booked at 0:53</span></div>
         </div>
         <div class="cap" id="demo-cap" aria-live="polite" hidden><span class="who"></span><span class="line"></span></div>
         <div class="controls" id="demo-controls" hidden>
           <button class="play" id="demo-btn" type="button" aria-label="Play demo call"></button>
           <div class="bar" id="demo-bar"><div class="fill" id="demo-fill"></div></div>
-          <span class="time" id="demo-time">1:04</span>
+          <span class="time" id="demo-time">1:02</span>
         </div>
       </div>
       <h3>Hear it for yourself</h3>
@@ -332,15 +332,15 @@
   var lines=[
     [0.1,S,"Thanks for calling Harbor Point Heating and Cooling. This is Sarah. Just so you know, this call may be recorded. How can I help you today?"],
     [7.3,C,"Hi, Sarah. My furnace isn't working."],
-    [13.2,S,"I'm sorry to hear that. Let's get you some help. What town are you in, or what's your ZIP code?"],
-    [18.9,C,"Huntington, 11743."],
-    [23.2,S,"Thank you. Just to check, is anyone at home who's especially vulnerable, like a baby or an older person?"],
-    [29.9,C,"No one's vulnerable. The furnace is just blowing out cold air."],
-    [35.5,S,"Got it, thank you for letting me know. May I have your name, please?"],
-    [39.8,C,"Mike Russo."],
-    [43.5,S,"Thank you, Mike. I can get a technician out to you tomorrow. I have an opening between 8 and 10 AM, or between 12 and 2. Which works better for you?"],
-    [52.6,C,"8 to 10 AM works fine."],
-    [55.9,S,"Great. You're all set, Mike. A technician will be out tomorrow between 8 and 10 for your furnace, and I'll text you a link to confirm your address and a few details."]
+    [10.6,S,"I'm sorry to hear that. Let's get you some help. What town are you in, or what's your ZIP code?"],
+    [16.3,C,"Huntington, 11743."],
+    [20.6,S,"Thank you. Just to check, is anyone at home who's especially vulnerable, like a baby or an older person?"],
+    [27.3,C,"No one's vulnerable. The furnace is just blowing out cold air."],
+    [32.9,S,"Got it, thank you for letting me know. May I have your name, please?"],
+    [37.2,C,"Mike Russo."],
+    [40.9,S,"Thank you, Mike. I can get a technician out to you tomorrow. I have an opening between 8 and 10 AM, or between 12 and 2. Which works better for you?"],
+    [50.0,C,"8 to 10 AM works fine."],
+    [53.3,S,"Great. You're all set, Mike. A technician will be out tomorrow between 8 and 10 for your furnace, and I'll text you a link to confirm your address and a few details."]
   ];
   function fmt(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
   function show(t){
@@ -354,10 +354,10 @@
   a.addEventListener('play',function(){btn.classList.add('pause');btn.setAttribute('aria-label','Pause demo call');});
   a.addEventListener('pause',function(){btn.classList.remove('pause');btn.setAttribute('aria-label','Play demo call');});
   a.addEventListener('timeupdate',function(){
-    var d=a.duration||64; fill.style.width=(a.currentTime/d*100)+'%'; time.textContent=fmt(d-a.currentTime); show(a.currentTime);
+    var d=a.duration||62; fill.style.width=(a.currentTime/d*100)+'%'; time.textContent=fmt(d-a.currentTime); show(a.currentTime);
   });
-  a.addEventListener('ended',function(){ cap.innerHTML='<span class="who">Booked in 56 seconds</span><span class="line">No voicemail. No callback the next morning. The job is on the calendar.</span>'; time.textContent=fmt(a.duration||64); });
-  bar.addEventListener('click',function(e){ var r=bar.getBoundingClientRect(); var d=a.duration||64; a.currentTime=(e.clientX-r.left)/r.width*d; if(a.paused) show(a.currentTime); });
+  a.addEventListener('ended',function(){ cap.innerHTML='<span class="who">Booked in 53 seconds</span><span class="line">No voicemail. No callback the next morning. The job is on the calendar.</span>'; time.textContent=fmt(a.duration||62); });
+  bar.addEventListener('click',function(e){ var r=bar.getBoundingClientRect(); var d=a.duration||62; a.currentTime=(e.clientX-r.left)/r.width*d; if(a.paused) show(a.currentTime); });
 })();
 </script>
 </body>
