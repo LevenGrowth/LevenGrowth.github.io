@@ -52,6 +52,19 @@
   .demo-card p{color:var(--muted);font-size:15px;margin-bottom:14px}
   .demo-number{display:block;font-size:30px;font-weight:800;color:var(--navy);letter-spacing:-.5px}
   .demo-number:hover{color:var(--accent)}
+  .demo-card{min-width:0}
+  .player{box-sizing:border-box;width:100%;max-width:100%;min-width:0;aspect-ratio:auto;min-height:220px;flex-direction:column;justify-content:space-between;align-items:stretch;gap:14px;padding:18px;text-align:left}
+  .player .cap{flex:1;min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:0}
+  .player .who{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--accent)}
+  .player .line{font-size:16px;line-height:1.4;color:#fff;font-weight:500}
+  .player .controls{display:flex;align-items:center;gap:12px;width:100%}
+  .player .play{width:44px;height:44px;flex:none;border:0;cursor:pointer}
+  .player .play:after{border-left-width:14px;border-top-width:9px;border-bottom-width:9px;margin-left:4px}
+  .player .play.pause:after{content:"";width:12px;height:16px;margin:0;border:0;border-left:4px solid #0f2a22;border-right:4px solid #0f2a22;box-sizing:border-box}
+  .player .bar{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.18);cursor:pointer;position:relative}
+  .player .fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:3px;background:var(--accent)}
+  @media(max-width:600px){.player .line{font-size:15px}}
+  .player .time{font-size:13px;color:#c8d5cd;font-variant-numeric:tabular-nums;min-width:34px;text-align:right}
 
   /* Sections */
   section{padding:88px 0}
@@ -157,9 +170,17 @@
       <p class="hero-note">Free 2-week pilot for 3 founding contractors. No card needed.</p>
     </div>
     <div class="demo-card">
-      <div class="video" aria-label="How it works video (coming soon)"><div class="play" aria-hidden="true"></div></div>
+      <div class="video player" id="demo-player">
+        <audio id="demo-audio" src="harbor-point-demo.mp3" preload="metadata"></audio>
+        <div class="cap" id="demo-cap" aria-live="polite"><span class="who">9:04 PM &middot; No heat</span><span class="line">Press play to hear a sample call.</span></div>
+        <div class="controls">
+          <button class="play" id="demo-btn" type="button" aria-label="Play demo call"></button>
+          <div class="bar" id="demo-bar"><div class="fill" id="demo-fill"></div></div>
+          <span class="time" id="demo-time">1:04</span>
+        </div>
+      </div>
       <h3>Hear it for yourself</h3>
-      <p>Call our demo line like a homeowner with no heat. It picks up, checks your area, and books a time.</p>
+      <p>A homeowner calls at night with no heat. Press play: booked in under a minute. Or call it yourself:</p>
       <a class="demo-number" href="tel:+15165309172">(516) 530-9172</a>
     </div>
   </div>
@@ -273,5 +294,41 @@
   </div>
 </footer>
 
+<script>
+(function(){
+  var a=document.getElementById('demo-audio'); if(!a) return;
+  var btn=document.getElementById('demo-btn'), bar=document.getElementById('demo-bar'),
+      fill=document.getElementById('demo-fill'), time=document.getElementById('demo-time'),
+      cap=document.getElementById('demo-cap');
+  var S='Sarah (AI receptionist)', C='Homeowner';
+  var lines=[
+    [0.1,S,"Thanks for calling Harbor Point Heating and Cooling. This is Sarah. Just so you know, this call may be recorded. How can I help you today?"],
+    [7.3,C,"Hi, Sarah. My furnace isn't working."],
+    [13.2,S,"I'm sorry to hear that. Let's get you some help. What town are you in, or what's your ZIP code?"],
+    [18.9,C,"Huntington, 11743."],
+    [23.2,S,"Thank you. Just to check, is anyone at home who's especially vulnerable, like a baby or an older person?"],
+    [29.9,C,"No one's vulnerable. The furnace is just blowing out cold air."],
+    [35.5,S,"Got it, thank you for letting me know. May I have your name, please?"],
+    [39.8,C,"Mike Russo."],
+    [43.5,S,"Thank you, Mike. I can get a technician out to you tomorrow. I have an opening between 8 and 10 AM, or between 12 and 2. Which works better for you?"],
+    [52.6,C,"8 to 10 AM works fine."],
+    [55.9,S,"Great. You're all set, Mike. A technician will be out tomorrow between 8 and 10 for your furnace, and I'll text you a link to confirm your address and a few details."]
+  ];
+  function fmt(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
+  function show(t){
+    var cur=null; for(var i=0;i<lines.length;i++){ if(t>=lines[i][0]) cur=lines[i]; }
+    if(cur){ cap.innerHTML='<span class="who"></span><span class="line"></span>';
+      cap.firstChild.textContent=cur[1]; cap.lastChild.textContent=cur[2]; }
+  }
+  btn.addEventListener('click',function(){ if(a.paused){a.play();}else{a.pause();} });
+  a.addEventListener('play',function(){btn.classList.add('pause');btn.setAttribute('aria-label','Pause demo call');});
+  a.addEventListener('pause',function(){btn.classList.remove('pause');btn.setAttribute('aria-label','Play demo call');});
+  a.addEventListener('timeupdate',function(){
+    var d=a.duration||64; fill.style.width=(a.currentTime/d*100)+'%'; time.textContent=fmt(d-a.currentTime); show(a.currentTime);
+  });
+  a.addEventListener('ended',function(){ cap.innerHTML='<span class="who">Booked in 56 seconds</span><span class="line">No voicemail. No callback the next morning. The job is on the calendar.</span>'; time.textContent=fmt(a.duration||64); });
+  bar.addEventListener('click',function(e){ var r=bar.getBoundingClientRect(); var d=a.duration||64; a.currentTime=(e.clientX-r.left)/r.width*d; if(a.paused) show(a.currentTime); });
+})();
+</script>
 </body>
 </html>
