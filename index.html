@@ -165,6 +165,8 @@
     .nav-phone{display:none}
   }
   @media (max-width:520px){ .steps{grid-template-columns:1fr} }
+  .vwrap{display:flex;justify-content:center;background:#0b211b;border-radius:12px;overflow:hidden;margin-bottom:22px}
+  .vwrap video{display:block;height:480px;max-height:70vh;width:auto;max-width:100%;aspect-ratio:9/16;background:#0b211b}
 </style>
 </head>
 <body>
@@ -192,23 +194,9 @@
       <p class="hero-note">Free 2-week pilot for 3 founding contractors. No card needed.</p>
     </div>
     <div class="demo-card">
-      <div class="video player" id="demo-player">
-        <audio id="demo-audio" src="harbor-point-demo.mp3" preload="metadata"></audio>
-        <div class="idle" id="demo-idle">
-          <div class="idle-top"><span class="closed">Office closed <b>&middot;</b> Opens 8 AM</span><span class="clock">9:04 PM</span></div>
-          <div class="idle-mid"><button class="idle-play" id="demo-start" type="button" aria-label="Play sample call"><span class="ring"></span><span class="ring r2"></span><span class="play"></span></button>
-          <div class="idle-text"><strong>Incoming call: no heat</strong><span>Hear who picks up.</span></div></div>
-          <div class="idle-foot"><span>Sample call &middot; 1:02</span><span>Booked at 0:53</span></div>
-        </div>
-        <div class="cap" id="demo-cap" aria-live="polite" hidden><span class="who"></span><span class="line"></span></div>
-        <div class="controls" id="demo-controls" hidden>
-          <button class="play" id="demo-btn" type="button" aria-label="Play demo call"></button>
-          <div class="bar" id="demo-bar"><div class="fill" id="demo-fill"></div></div>
-          <span class="time" id="demo-time">1:02</span>
-        </div>
-      </div>
-      <h3>Hear it for yourself</h3>
-      <p>A homeowner calls at night with no heat. Press play: booked in under a minute. Or call it yourself:</p>
+      <div class="vwrap"><video id="demo-video" src="leven-demo-v2.mp4" poster="leven-demo-v2-poster.jpg" controls playsinline preload="none" aria-label="Sample after-hours call: booked in 53 seconds"></video></div>
+      <h3>Watch it book a job</h3>
+      <p>A homeowner calls at 9 PM with no heat. Booked in 53 seconds, office closed. Or call it yourself:</p>
       <a class="demo-number" href="tel:+15165309172">(516) 530-9172</a>
     </div>
   </div>
